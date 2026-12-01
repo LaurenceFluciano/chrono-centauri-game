@@ -15,7 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://brysyqt1qxrsy" path="res://scenes/manopla_altar.tscn" id="11_jtw7i"]
 [ext_resource type="PackedScene" uid="uid://bkemgfc4i2w4g" path="res://scenes/lever/past_lever.tscn" id="12_tt1oo"]
 [ext_resource type="Script" uid="uid://bd0we6cqspj73" path="res://scripts/controllers/LeverController.cs" id="13_7ek4l"]
-[ext_resource type="PackedScene" uid="uid://dfwjaot51l56u" path="res://scenes/doors/present_blast_door.tscn" id="14_mmgg7"]
+[ext_resource type="PackedScene" uid="uid://dfwjaot51l56u" path="res://scenes/doors/blast_door.tscn" id="14_mmgg7"]
 [ext_resource type="Script" uid="uid://cks0dydoash1s" path="res://scripts/components/Ladder.cs" id="16_gvuit"]
 [ext_resource type="Texture2D" path="res://assets/sprites/past-ladder.png" id="17_4g5hd"]
 [ext_resource type="PackedScene" uid="uid://uiylt76bb4im" path="res://scenes/doors/door.tscn" id="18_xo432"]
