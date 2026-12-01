@@ -1,19 +1,18 @@
-[gd_scene format=3 uid="uid://bemwpj2ppoltw"]
+[gd_scene format=3 uid="uid://dfwjaot51l56u"]
 
-[ext_resource type="Script" uid="uid://jpwf8x05w752" path="res://scripts/core/TimeEntity.cs" id="1_2hdax"]
-[ext_resource type="Texture2D" uid="uid://ct10obkhf5272" path="res://assets/sprites/doors/future-blast-door.png" id="2_2hdax"]
+[ext_resource type="Script" uid="uid://cjlg71xf3gi7q" path="res://scripts/components/BlastDoor.cs" id="1_g6fn0"]
+[ext_resource type="Texture2D" uid="uid://djbd8w8ifhsqc" path="res://assets/sprites/doors/past-blast-door.png" id="2_a8mcf"]
+[ext_resource type="Texture2D" uid="uid://bj1anx02x028p" path="res://assets/sprites/doors/present-blast-door.png" id="2_mbfrx"]
+[ext_resource type="Texture2D" uid="uid://ct10obkhf5272" path="res://assets/sprites/doors/future-blast-door.png" id="4_ggvco"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ai7rb"]
 size = Vector2(16, 8)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_hdaaj"]
-size = Vector2(15.5, 4)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pe210"]
 size = Vector2(12, 36)
 
 [sub_resource type="Animation" id="Animation_ai7rb"]
-length = 0.001
+length = 0.36666667
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -25,6 +24,18 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [Vector2i(7, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BlastDoor:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [5]
 }
 
 [sub_resource type="Animation" id="Animation_hdaaj"]
@@ -42,8 +53,23 @@ tracks/0/keys = {
 "values": [Vector2i(0, 0)]
 }
 
+[sub_resource type="Animation" id="Animation_7yf27"]
+resource_name = "active_open"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BlastDoor:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [5]
+}
+
 [sub_resource type="Animation" id="Animation_x2b66"]
-resource_name = "broken"
+resource_name = "building"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -54,7 +80,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [Vector2i(9, 0)]
+"values": [Vector2i(10, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_4yd14"]
@@ -121,33 +147,39 @@ tracks/0/keys = {
 _data = {
 &"RESET": SubResource("Animation_ai7rb"),
 &"active": SubResource("Animation_hdaaj"),
-&"broken": SubResource("Animation_x2b66"),
+&"active_open": SubResource("Animation_7yf27"),
+&"building": SubResource("Animation_x2b66"),
 &"close": SubResource("Animation_4yd14"),
 &"disabled": SubResource("Animation_qxkud"),
 &"disabled_open": SubResource("Animation_dkwdc"),
 &"open": SubResource("Animation_h0ha3")
 }
 
-[node name="Node2D" type="StaticBody2D" unique_id=1892733882]
-script = ExtResource("1_2hdax")
-AllowedEras = 2
+[node name="Node2D" type="StaticBody2D" unique_id=1892733882 node_paths=PackedStringArray("_animPlayer", "_doorCollision", "Sprite")]
+script = ExtResource("1_g6fn0")
+OpenId = 50
+CloseId = 51
+ActivateId = 52
+DeactivateId = 53
+_animPlayer = NodePath("AnimationPlayer")
+_doorCollision = NodePath("Door")
+TexturePast = ExtResource("2_a8mcf")
+TexturePresent = ExtResource("2_mbfrx")
+TextureFuture = ExtResource("4_ggvco")
+Sprite = NodePath("BlastDoor")
 
 [node name="PillarsUp" type="CollisionShape2D" parent="." unique_id=94435900]
 position = Vector2(0, -20)
 shape = SubResource("RectangleShape2D_ai7rb")
-
-[node name="PillarsDown" type="CollisionShape2D" parent="." unique_id=1805002929]
-position = Vector2(0.25, 22)
-shape = SubResource("RectangleShape2D_hdaaj")
 
 [node name="Door" type="CollisionShape2D" parent="." unique_id=350054658]
 position = Vector2(0, 2)
 shape = SubResource("RectangleShape2D_pe210")
 
 [node name="BlastDoor" type="Sprite2D" parent="." unique_id=927259237]
-texture = ExtResource("2_2hdax")
+texture = ExtResource("2_mbfrx")
 hframes = 14
-frame = 7
+frame = 5
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1494619410]
 libraries/ = SubResource("AnimationLibrary_ai7rb")
