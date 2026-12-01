@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://brysyqt1qxrsy"]
 
-[ext_resource type="Script" uid="uid://co4w1gipu5uce" path="res://scripts/ManoplaAltarController.cs" id="1_kwtvq"]
-[ext_resource type="Texture2D" uid="uid://cpfmbgqtn55n8" path="res://assets/sprites/manopla-altar.png" id="1_w614c"]
-[ext_resource type="Script" uid="uid://cqny1kokfcduq" path="res://scripts/GauntletTime.cs" id="2_yiabl"]
+[ext_resource type="Script" uid="uid://co4w1gipu5uce" path="res://scripts/controllers/ManoplaAltarController.cs" id="1_kwtvq"]
+[ext_resource type="Texture2D" uid="uid://b30d3o5tr7bdw" path="res://assets/sprites/manopla-altar.png" id="1_w614c"]
+[ext_resource type="Script" uid="uid://cqny1kokfcduq" path="res://scripts/core/GauntletTime.cs" id="2_yiabl"]
 [ext_resource type="Texture2D" uid="uid://ifyuxc7syahv" path="res://assets/sprites/TimeChangeClock.png" id="4_a80jr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mr1e5"]

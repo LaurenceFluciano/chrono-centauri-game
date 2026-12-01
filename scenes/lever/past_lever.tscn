@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bkemgfc4i2w4g"]
 
 [ext_resource type="Texture2D" uid="uid://deskpjs8oy4o6" path="res://assets/sprites/components/past-lever.png" id="1_4kwec"]
+[ext_resource type="Script" uid="uid://bd0we6cqspj73" path="res://scripts/controllers/LeverController.cs" id="1_a35jh"]
 
 [sub_resource type="Animation" id="Animation_soi7j"]
 resource_name = "Ativado"
@@ -77,6 +78,8 @@ _data = {
 size = Vector2(20, 18)
 
 [node name="PastLever" type="Area2D" unique_id=2110449196]
+script = ExtResource("1_a35jh")
+TexturePast = ExtResource("1_4kwec")
 
 [node name="PastLever" type="Sprite2D" parent="." unique_id=873561688]
 texture = ExtResource("1_4kwec")

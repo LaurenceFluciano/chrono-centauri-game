@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://btnyqo7awt5w0"]
+
+[ext_resource type="Script" uid="uid://bd0we6cqspj73" path="res://scripts/controllers/LeverController.cs" id="1_r76xe"]
+[ext_resource type="Texture2D" uid="uid://deskpjs8oy4o6" path="res://assets/sprites/components/past-lever.png" id="2_d3qpx"]
+[ext_resource type="Texture2D" uid="uid://bnoh56pmy8ld3" path="res://assets/sprites/components/present-lever.png" id="3_d3qpx"]
+
+[sub_resource type="Animation" id="Animation_soi7j"]
+resource_name = "Ativado"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PresentLever:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+
+[sub_resource type="Animation" id="Animation_0ohsc"]
+resource_name = "Ativar"
+step = 0.033
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PresentLever:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4]
+}
+
+[sub_resource type="Animation" id="Animation_7uavd"]
+resource_name = "Desativar"
+step = 0.033
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PresentLever:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.40000007, 0.59999996, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [4, 3, 2, 1, 0]
+}
+
+[sub_resource type="Animation" id="Animation_1btnt"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PresentLever:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7uavd"]
+_data = {
+&"Ativado": SubResource("Animation_soi7j"),
+&"Ativar": SubResource("Animation_0ohsc"),
+&"Desativar": SubResource("Animation_7uavd"),
+&"RESET": SubResource("Animation_1btnt")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4kwec"]
+size = Vector2(20, 18)
+
+[node name="PresentLever" type="Area2D" unique_id=2110449196]
+script = ExtResource("1_r76xe")
+TexturePast = ExtResource("2_d3qpx")
+
+[node name="PresentLever" type="Sprite2D" parent="." unique_id=873561688]
+texture = ExtResource("3_d3qpx")
+hframes = 5
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=119970215]
+libraries/ = SubResource("AnimationLibrary_7uavd")
+speed_scale = 4.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1280803602]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_4kwec")
