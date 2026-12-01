@@ -2,34 +2,8 @@
 
 [ext_resource type="Script" uid="uid://0qigyperik28" path="res://uis/StartButton.cs" id="1_edx28"]
 [ext_resource type="Texture2D" uid="uid://b4b7wrtyo2hh3" path="res://assets/capa.png" id="1_vpkkj"]
-
-[sub_resource type="FontVariation" id="FontVariation_osft8"]
-variation_face_index = 2
-variation_embolden = 0.03
-spacing_glyph = -1
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pe210"]
-bg_color = Color(0.12156863, 0.4, 0.8392157, 1)
-border_color = Color(1, 1, 1, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ltd8t"]
-bg_color = Color(0.21637031, 0.37407297, 0.8205068, 1)
-border_color = Color(0.9137255, 0.9490196, 0.9843137, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vpkkj"]
-bg_color = Color(0.35197178, 0.5154464, 0.9310663, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
+[ext_resource type="Texture2D" uid="uid://bhgyi1c8iuexu" path="res://assets/ui/MENU_BUTTON.png" id="3_osft8"]
+[ext_resource type="FontFile" uid="uid://cot6thgw8ov6i" path="res://assets/ui/digital_galaxy/DigitalGalaxy-Regular.otf" id="4_vtx7v"]
 
 [node name="CanvasLayer" type="CanvasLayer" unique_id=594249003]
 
@@ -46,16 +20,34 @@ position = Vector2(577, 326.5)
 scale = Vector2(1.8, 1.8027778)
 texture = ExtResource("1_vpkkj")
 
-[node name="Button" type="Button" parent="ColorRect" unique_id=1621381490]
+[node name="TextureButton" type="TextureButton" parent="ColorRect" unique_id=1453139730]
 layout_mode = 0
-offset_left = 834.0
-offset_top = 378.0
-offset_right = 1077.0
-offset_bottom = 448.0
-theme_override_fonts/font = SubResource("FontVariation_osft8")
-theme_override_font_sizes/font_size = 24
-theme_override_styles/normal = SubResource("StyleBoxFlat_pe210")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_ltd8t")
-theme_override_styles/hover = SubResource("StyleBoxFlat_vpkkj")
-text = "NOVO JOGO"
+offset_left = 718.0
+offset_top = 353.0
+offset_right = 941.0
+offset_bottom = 423.0
+texture_normal = ExtResource("3_osft8")
+texture_pressed = ExtResource("3_osft8")
+texture_hover = ExtResource("3_osft8")
+texture_disabled = ExtResource("3_osft8")
+texture_focused = ExtResource("3_osft8")
+stretch_mode = 0
 script = ExtResource("1_edx28")
+
+[node name="Label" type="Label" parent="ColorRect/TextureButton" unique_id=119479840]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -34.5
+offset_top = -11.5
+offset_right = 34.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.1764706, 0.5176471, 0.48235294, 1)
+theme_override_fonts/font = ExtResource("4_vtx7v")
+theme_override_font_sizes/font_size = 28
+text = "JOGAR"
