@@ -209,6 +209,7 @@ _travelScreen = NodePath("../ColorRect2")
 [node name="GlobalDangerZone" type="Area2D" parent="LevelManager/StaticTimeScene" unique_id=1870471573]
 position = Vector2(508, 9)
 script = ExtResource("3_rj2lu")
+CanDestroyBox = true
 metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LevelManager/StaticTimeScene/GlobalDangerZone" unique_id=3563967]
@@ -252,6 +253,9 @@ Id = 50
 
 [node name="EntityBox" parent="LevelManager/TimeEntities" unique_id=1934297137 instance=ExtResource("7_t4b6k")]
 position = Vector2(92, -25)
+
+[node name="EntityBox" parent="LevelManager/TimeEntities/EntityBox" unique_id=514833160 instance=ExtResource("7_t4b6k")]
+position = Vector2(181, -7)
 
 [node name="FowardTimeEffect" type="AudioStreamPlayer" parent="LevelManager" unique_id=1381928580]
 stream = ExtResource("5_rj2lu")

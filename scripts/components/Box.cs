@@ -7,9 +7,13 @@ public partial class Box : TimeArea
 
     private bool PlayerInside = false;
 
+    private Vector2 _spawnPosition;
+
     public override void _Ready()
     {
         base._Ready();
+
+        _spawnPosition = Body.GlobalPosition;
 
         Body.LockRotation = true;
 
@@ -17,11 +21,24 @@ public partial class Box : TimeArea
         BodyExited += OnBodyExited;
     }
 
+    public void Respawn()
+    {
+        Body.SetDeferred(
+            Node2D.PropertyName.GlobalPosition,
+            _spawnPosition
+        );
+
+        Body.LinearVelocity = Vector2.Zero;
+        Body.AngularVelocity = 0f;
+
+        PlayerInside = false;
+    }
+
     public override void _PhysicsProcess(double delta)
     {
         if (PlayerInside && Input.IsActionPressed("Interagir"))
         {
-            float direction = Input.GetAxis("ui_left", "ui_right");
+            float direction = Input.GetAxis("Esquerda", "Direita");
 
             Body.LinearVelocity = new Vector2(
                 direction * MoveSpeed,
