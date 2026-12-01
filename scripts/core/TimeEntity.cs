@@ -8,12 +8,10 @@ public partial class TimeEntity : Node2D
     [Export] public Texture2D TexturePresent { get; set; }
     [Export] public Texture2D TextureFuture { get; set; }
 
-    private Sprite2D _sprite;
+    [Export] public Sprite2D Sprite { get; set; }
 
     public override void _Ready()
     {
-        _sprite = GetNodeOrNull<Sprite2D>("Sprite2D");
-
         LevelManager.Instance.OnEraChanged += OnEraChanged;
 
         OnEraChanged(LevelManager.Instance.CurrentEra);
@@ -40,7 +38,7 @@ public partial class TimeEntity : Node2D
         Visible = isVisibleInEra;
         ProcessMode = isVisibleInEra ? ProcessModeEnum.Inherit : ProcessModeEnum.Disabled;
 
-        if (isVisibleInEra && _sprite != null)
+        if (isVisibleInEra && Sprite != null)
         {
             UpdateTexture(newEra);
         }
@@ -58,7 +56,7 @@ public partial class TimeEntity : Node2D
 
         if (targetTexture != null)
         {
-            _sprite.Texture = targetTexture;
+            Sprite.Texture = targetTexture;
         }
     }
 }

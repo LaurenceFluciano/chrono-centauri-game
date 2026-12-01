@@ -14,8 +14,7 @@ public partial class ButtonController : OnOffTriggerTimeArea
         base._Ready();
         _animPlayer = GetNode<AnimationPlayer>("AnimationPlayer");
 
-        // Não ligue para o nomes
-        GetNode<Sprite2D>("PastButtonTime").FlipH = Direction;
+        GetNode<Sprite2D>("Button").FlipH = Direction;
         
         _animPlayer.Play("Rest");
         _animPlayer.Seek(0, true);

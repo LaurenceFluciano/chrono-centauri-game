@@ -40,7 +40,7 @@ public partial class OnOffTriggerTimeArea : TimeArea
     {
         /*
         *
-        * Component Contrller handles with Toggle Logic
+        * Component Controller handles with Toggle Logic
         *
         */
 

@@ -1,6 +1,8 @@
 using Godot;
 using System;
 
+// Agregador de eventos
+// Aqui adicionamos a coleção de elementos que extende OnOffTriggerTimeArea
 public partial class OnOffEventAggregator : Node
 {
     [Export]
