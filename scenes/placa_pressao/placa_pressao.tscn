@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://bvu8sahih6jhh"]
+
+[ext_resource type="Script" uid="uid://d8rb26c42ub" path="res://scripts/controllers/PlacaPressaoController.cs" id="1_fq6ul"]
+[ext_resource type="Texture2D" uid="uid://jgyi062x0l5e" path="res://assets/sprites/components/placa_pressao_passado.png" id="2_h1cxa"]
+[ext_resource type="Texture2D" uid="uid://ba0hbctb8ynji" path="res://assets/sprites/components/placa_pressao_presente.png" id="3_274wb"]
+[ext_resource type="Texture2D" uid="uid://25xflcj43lty" path="res://assets/sprites/components/placa_pressao_futuro.png" id="4_dt5ua"]
+
+[sub_resource type="Animation" id="Animation_fq6ul"]
+resource_name = "Ativando"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlacaPressaoPresente:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2i(1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_h1cxa"]
+resource_name = "Desativando"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlacaPressaoPresente:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2i(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_274wb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlacaPressaoPresente:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2i(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dt5ua"]
+_data = {
+&"Ativando": SubResource("Animation_fq6ul"),
+&"Desativando": SubResource("Animation_h1cxa"),
+&"RESET": SubResource("Animation_274wb")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pe210"]
+size = Vector2(12, 10)
+
+[node name="placa_pressao" type="Area2D" unique_id=464334157 node_paths=PackedStringArray("Sprite")]
+script = ExtResource("1_fq6ul")
+TexturePast = ExtResource("2_h1cxa")
+TexturePresent = ExtResource("3_274wb")
+TextureFuture = ExtResource("4_dt5ua")
+Sprite = NodePath("PlacaPressaoPresente")
+
+[node name="PlacaPressaoPresente" type="Sprite2D" parent="." unique_id=1872501090]
+texture = ExtResource("3_274wb")
+hframes = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=360629197]
+libraries/ = SubResource("AnimationLibrary_dt5ua")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1389383091]
+position = Vector2(0, 3)
+shape = SubResource("RectangleShape2D_pe210")
