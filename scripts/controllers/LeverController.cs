@@ -22,23 +22,18 @@ public partial class LeverController : OnOffTriggerTimeArea
 
     public override void Toggle()
     {
-        GD.Print($"Toggle chamado: {CurrentState}");
-
         if (CurrentState == OnOffEnum.Off)
         {
             CurrentState = OnOffEnum.On;
             _animPlayer.Play("Ativar");
         }
-
-        base.Toggle();
-
-        CreateTween().TweenCallback(Callable.From(() =>
+        else
         {
-
             CurrentState = OnOffEnum.Off;
             _animPlayer.Play("Desativar");
+        }
 
-        })).SetDelay(LevelManager.Instance.TransactionDuration);
+        base.Toggle();
     }
 
 
