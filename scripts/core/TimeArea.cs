@@ -8,12 +8,10 @@ public partial class TimeArea : Area2D
     [Export] public Texture2D TexturePresent { get; set; }
     [Export] public Texture2D TextureFuture { get; set; }
 
-    private Sprite2D _sprite;
+    [Export] public Sprite2D Sprite { get; set; }
 
     public override void _Ready()
     {
-        _sprite = GetNodeOrNull<Sprite2D>("Sprite2D");
-
         if (LevelManager.Instance != null)
         {
             LevelManager.Instance.OnEraChanged += OnEraChanged;
@@ -40,12 +38,11 @@ public partial class TimeArea : Area2D
         };
 
         Visible = isVisibleInEra;
-        
-        // CORREÇÃO: Altera o monitoramento da Area2D em vez de desativar o ProcessMode do nó
+
         Monitoring = isVisibleInEra;
         Monitorable = isVisibleInEra;
 
-        if (isVisibleInEra && _sprite != null)
+        if (isVisibleInEra && Sprite != null)
         {
             UpdateTexture(newEra);
         }
@@ -63,7 +60,7 @@ public partial class TimeArea : Area2D
 
         if (targetTexture != null)
         {
-            _sprite.Texture = targetTexture;
+            Sprite.Texture = targetTexture;
         }
     }
 }
