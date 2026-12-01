@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b1jforu8avjm4"]
 
-[ext_resource type="Script" uid="uid://mppo5muyr0wy" path="res://scripts/ButtonController.cs" id="1_dvy2s"]
+[ext_resource type="Script" uid="uid://cjtf3jp531k6n" path="res://scripts/controllers/ButtonController.cs" id="1_7krxv"]
 [ext_resource type="Texture2D" uid="uid://bgqgy4bjxdbjb" path="res://assets/sprites/components/past-button-time.png" id="2_7krxv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pe210"]
@@ -12,7 +12,7 @@ length = 0.3
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("PastButtonTime:frame")
+tracks/0/path = NodePath("Button:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -28,7 +28,7 @@ length = 0.3
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("PastButtonTime:frame")
+tracks/0/path = NodePath("Button:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -43,7 +43,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("PastButtonTime:frame")
+tracks/0/path = NodePath("Button:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -59,7 +59,7 @@ length = 0.13333334
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("PastButtonTime:frame")
+tracks/0/path = NodePath("Button:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -78,14 +78,14 @@ _data = {
 }
 
 [node name="Area2D" type="Area2D" unique_id=961526241]
-script = ExtResource("1_dvy2s")
+script = ExtResource("1_7krxv")
 AllowedEras = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=685297040]
 position = Vector2(8.5, 0)
 shape = SubResource("RectangleShape2D_pe210")
 
-[node name="PastButtonTime" type="Sprite2D" parent="." unique_id=61326118]
+[node name="Button" type="Sprite2D" parent="." unique_id=61326118]
 position = Vector2(8, 0)
 texture = ExtResource("2_7krxv")
 hframes = 3
