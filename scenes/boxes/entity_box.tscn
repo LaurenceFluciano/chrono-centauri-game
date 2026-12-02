@@ -6,8 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://bvgwhjubtnfe4" path="res://assets/sprites/box/future-metal-box.png" id="4_5xi51"]
 [ext_resource type="Script" uid="uid://bmy0o67jsnm14" path="res://scripts/components/Box.cs" id="5_exwuy"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_pe210"]
-size = Vector2(16, 16)
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_yampm"]
+points = PackedVector2Array(-8, -8, 8, -8, 8, 7, 7, 8, -7, 8, -8, 7)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mr1e5"]
 size = Vector2(22, 14)
@@ -26,12 +26,12 @@ constant_force = Vector2(0, 1)
 texture = ExtResource("3_y38hb")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=458395460]
-shape = SubResource("RectangleShape2D_pe210")
+shape = SubResource("ConvexPolygonShape2D_yampm")
 
 [node name="Area2D" type="Area2D" parent="RigidBody2D" unique_id=2122745174 node_paths=PackedStringArray("Body")]
 script = ExtResource("5_exwuy")
 Body = NodePath("..")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D/Area2D" unique_id=1713132965]
-position = Vector2(0, 2)
+position = Vector2(0, 3)
 shape = SubResource("RectangleShape2D_mr1e5")

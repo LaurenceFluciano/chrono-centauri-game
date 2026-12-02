@@ -5,8 +5,6 @@ public partial class Box : TimeArea
     [Export] public RigidBody2D Body;
     [Export] public float MoveSpeed = 60f;
 
-    private bool PlayerInside = false;
-
     private Vector2 _spawnPosition;
 
     public override void _Ready()
@@ -16,16 +14,10 @@ public partial class Box : TimeArea
         _spawnPosition = Body.GlobalPosition;
 
         Body.LockRotation = true;
-
-        // DEBUG
         Body.Freeze = false;
         Body.Sleeping = false;
         Body.CanSleep = false;
         Body.GravityScale = 1f;
-        Body.ProcessMode = ProcessModeEnum.Always;
-
-        BodyEntered += OnBodyEntered;
-        BodyExited += OnBodyExited;
     }
 
     public void Respawn()
@@ -39,36 +31,32 @@ public partial class Box : TimeArea
 
         Body.LinearVelocity = Vector2.Zero;
         Body.AngularVelocity = 0f;
-
-        PlayerInside = false;
     }
 
     public override void _PhysicsProcess(double delta)
     {
-        if (PlayerInside && Input.IsActionPressed("Interagir"))
-        {
-            float direction = Input.GetAxis("Esquerda", "Direita");
+        if (!Monitoring)
+            return;
 
-            Body.LinearVelocity = new Vector2(
-                direction * MoveSpeed,
-                Body.LinearVelocity.Y
-            );
-        }
-    }
+        if (!Input.IsActionPressed("Interagir"))
+            return;
 
-    private void OnBodyEntered(Node2D body)
-    {
-        if (body is Player)
+        foreach (Node2D body in GetOverlappingBodies())
         {
-            PlayerInside = true;
-        }
-    }
+            if (body is Player)
+            {
+                float direction = Input.GetAxis(
+                    "Esquerda",
+                    "Direita"
+                );
 
-    private void OnBodyExited(Node2D body)
-    {
-        if (body is Player)
-        {
-            PlayerInside = false;
+                Body.LinearVelocity = new Vector2(
+                    direction * MoveSpeed,
+                    Body.LinearVelocity.Y
+                );
+
+                break;
+            }
         }
     }
 }
