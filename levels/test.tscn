@@ -1,22 +1,22 @@
-[gd_scene format=4 uid="uid://c0ww872yvgx6p"]
+[gd_scene format=4 uid="uid://b3hqhk631ckr3"]
 
-[ext_resource type="Script" uid="uid://c6c1ugxdrppe6" path="res://scripts/LevelManager.cs" id="1_gsxgk"]
-[ext_resource type="Script" uid="uid://dsvjeelhcx6q3" path="res://scripts/events/OnOffEventAggregator.cs" id="1_t4b6k"]
-[ext_resource type="Texture2D" uid="uid://bwxtedootx2we" path="res://assets/sprites/plataforms/plataform_future.png" id="1_yctt8"]
-[ext_resource type="PackedScene" uid="uid://b82wwl4mes3mo" path="res://scenes/player.tscn" id="2_eudka"]
-[ext_resource type="Shader" uid="uid://boe5m04je7har" path="res://travel_era.gdshader" id="3_68kt7"]
-[ext_resource type="Script" uid="uid://b1ix0oamodxb2" path="res://scripts/components/Hazard.cs" id="3_rj2lu"]
-[ext_resource type="AudioStream" uid="uid://cq532upfqutdg" path="res://assets/songs/effect_01.wav" id="5_rj2lu"]
-[ext_resource type="AudioStream" uid="uid://bsoxfgsedre8i" path="res://assets/songs/effect_01-reversed.wav" id="6_t4b6k"]
-[ext_resource type="PackedScene" uid="uid://wry2f3d3ntty" path="res://scenes/boxes/entity_box.tscn" id="7_t4b6k"]
-[ext_resource type="Script" uid="uid://cqny1kokfcduq" path="res://scripts/core/GauntletTime.cs" id="9_68kt7"]
-[ext_resource type="Texture2D" uid="uid://bf6iuy8n1w2i2" path="res://assets/sprites/plataforms/plataform_past.png" id="9_epu3l"]
-[ext_resource type="Texture2D" uid="uid://cewo3ntwqcbxg" path="res://assets/sprites/plataforms/plataform_present.png" id="10_lqn8c"]
-[ext_resource type="PackedScene" uid="uid://bvu8sahih6jhh" path="res://scenes/placa_pressao/placa_pressao.tscn" id="11_rmkky"]
-[ext_resource type="PackedScene" uid="uid://dfwjaot51l56u" path="res://scenes/doors/blast_door.tscn" id="17_1w0m8"]
+[ext_resource type="Script" uid="uid://dsvjeelhcx6q3" path="res://scripts/events/OnOffEventAggregator.cs" id="1_ymeh6"]
+[ext_resource type="PackedScene" uid="uid://b82wwl4mes3mo" path="res://scenes/player.tscn" id="2_8tnvf"]
+[ext_resource type="Shader" uid="uid://boe5m04je7har" path="res://travel_era.gdshader" id="3_4entk"]
+[ext_resource type="Script" uid="uid://c6c1ugxdrppe6" path="res://scripts/LevelManager.cs" id="4_6l3d3"]
+[ext_resource type="Script" uid="uid://b1ix0oamodxb2" path="res://scripts/components/Hazard.cs" id="5_oaoer"]
+[ext_resource type="Texture2D" uid="uid://bf6iuy8n1w2i2" path="res://assets/sprites/plataforms/plataform_past.png" id="6_tj1ud"]
+[ext_resource type="Texture2D" uid="uid://cewo3ntwqcbxg" path="res://assets/sprites/plataforms/plataform_present.png" id="7_td8rr"]
+[ext_resource type="Texture2D" uid="uid://bwxtedootx2we" path="res://assets/sprites/plataforms/plataform_future.png" id="8_mk0b1"]
+[ext_resource type="Script" uid="uid://cqny1kokfcduq" path="res://scripts/core/GauntletTime.cs" id="9_8lofw"]
+[ext_resource type="PackedScene" uid="uid://dfwjaot51l56u" path="res://scenes/doors/blast_door.tscn" id="10_wr65g"]
+[ext_resource type="PackedScene" uid="uid://bvu8sahih6jhh" path="res://scenes/placa_pressao/placa_pressao.tscn" id="11_p0v86"]
+[ext_resource type="PackedScene" uid="uid://wry2f3d3ntty" path="res://scenes/boxes/entity_box.tscn" id="12_2pd8j"]
+[ext_resource type="AudioStream" uid="uid://cq532upfqutdg" path="res://assets/songs/effect_01.wav" id="13_k0jlf"]
+[ext_resource type="AudioStream" uid="uid://bsoxfgsedre8i" path="res://assets/songs/effect_01-reversed.wav" id="14_fdd3p"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qtvpr"]
-shader = ExtResource("3_68kt7")
+shader = ExtResource("3_4entk")
 shader_parameter/travel_intensity = 0.0
 shader_parameter/distortion_intensity = 0.0
 shader_parameter/spark_alpha = 0.0
@@ -30,7 +30,7 @@ size = Vector2(772, 20)
 tile_data = PackedInt32Array(0, 65536, 0, 1, 131072, 0, 2, 131072, 0, 3, 196608, 0)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6hxhx"]
-texture = ExtResource("9_epu3l")
+texture = ExtResource("6_tj1ud")
 0:0/0 = 0
 0:0/0/terrain_set = 0
 0:0/0/terrain = 0
@@ -86,7 +86,7 @@ pattern_0 = SubResource("TileMapPattern_nb5cp")
 tile_data = PackedInt32Array(0, 65536, 0, 1, 131072, 0, 2, 131072, 0, 3, 196608, 0)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_c8i3b"]
-texture = ExtResource("10_lqn8c")
+texture = ExtResource("7_td8rr")
 0:0/0 = 0
 0:0/0/terrain_set = 0
 0:0/0/terrain = 0
@@ -126,7 +126,7 @@ pattern_0 = SubResource("TileMapPattern_08uri")
 tile_data = PackedInt32Array(0, 65536, 0, 1, 131072, 0, 2, 131072, 0, 3, 196608, 0)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pacr0"]
-texture = ExtResource("1_yctt8")
+texture = ExtResource("8_mk0b1")
 0:0/0 = 0
 0:0/0/terrain_set = 0
 0:0/0/terrain = 0
@@ -171,10 +171,10 @@ sources/0 = SubResource("TileSetAtlasSource_pacr0")
 pattern_0 = SubResource("TileMapPattern_fivcu")
 
 [node name="Node" type="Node" unique_id=1935774118 node_paths=PackedStringArray("_targetTriggers")]
-script = ExtResource("1_t4b6k")
+script = ExtResource("1_ymeh6")
 _targetTriggers = [NodePath("LevelManager/TimeEntities/placa_pressao2")]
 
-[node name="Player" parent="." unique_id=499282757 node_paths=PackedStringArray("GauntletTime") instance=ExtResource("2_eudka")]
+[node name="Player" parent="." unique_id=499282757 node_paths=PackedStringArray("GauntletTime") instance=ExtResource("2_8tnvf")]
 position = Vector2(18, -42)
 GauntletTime = NodePath("../LevelManager/Manopla")
 
@@ -197,7 +197,7 @@ offset_right = 179879.92
 offset_bottom = 21316.0
 
 [node name="LevelManager" type="Node2D" parent="." unique_id=729071989 node_paths=PackedStringArray("PastScene", "PresentScene", "FutureScene", "_eventAgreggator", "_travelScreen")]
-script = ExtResource("1_gsxgk")
+script = ExtResource("4_6l3d3")
 PastScene = NodePath("StaticTimeScene/Past")
 PresentScene = NodePath("StaticTimeScene/Present")
 FutureScene = NodePath("StaticTimeScene/Future")
@@ -208,7 +208,7 @@ _travelScreen = NodePath("../ColorRect2")
 
 [node name="GlobalDangerZone" type="Area2D" parent="LevelManager/StaticTimeScene" unique_id=1870471573]
 position = Vector2(508, 9)
-script = ExtResource("3_rj2lu")
+script = ExtResource("5_oaoer")
 CanDestroyBox = true
 metadata/_edit_group_ = true
 
@@ -237,28 +237,28 @@ tile_map_data = PackedByteArray("AAAAAP//AAABAAAAAAABAP//AAACAAAAAAACAP//AAACAAA
 tile_set = SubResource("TileSet_qk2rh")
 
 [node name="Manopla" type="Node" parent="LevelManager" unique_id=599523551]
-script = ExtResource("9_68kt7")
+script = ExtResource("9_8lofw")
 
 [node name="TimeEntities" type="Node2D" parent="LevelManager" unique_id=241998625]
 
-[node name="Node2D" parent="LevelManager/TimeEntities" unique_id=1892733882 node_paths=PackedStringArray("_eventAgreggator") instance=ExtResource("17_1w0m8")]
+[node name="Node2D" parent="LevelManager/TimeEntities" unique_id=1892733882 node_paths=PackedStringArray("_eventAgreggator") instance=ExtResource("10_wr65g")]
 position = Vector2(235, -40)
 CurrentState = 0
 _eventAgreggator = NodePath("../../..")
 AllowedEras = 2
 
-[node name="placa_pressao2" parent="LevelManager/TimeEntities" unique_id=464334157 instance=ExtResource("11_rmkky")]
+[node name="placa_pressao2" parent="LevelManager/TimeEntities" unique_id=464334157 instance=ExtResource("11_p0v86")]
 position = Vector2(178, -20)
 Id = 50
 
-[node name="EntityBox" parent="LevelManager/TimeEntities" unique_id=1934297137 instance=ExtResource("7_t4b6k")]
+[node name="EntityBox" parent="LevelManager/TimeEntities" unique_id=1934297137 instance=ExtResource("12_2pd8j")]
 position = Vector2(92, -25)
 
-[node name="EntityBox" parent="LevelManager/TimeEntities/EntityBox" unique_id=514833160 instance=ExtResource("7_t4b6k")]
+[node name="EntityBox" parent="LevelManager/TimeEntities/EntityBox" unique_id=514833160 instance=ExtResource("12_2pd8j")]
 position = Vector2(181, -7)
 
 [node name="FowardTimeEffect" type="AudioStreamPlayer" parent="LevelManager" unique_id=1381928580]
-stream = ExtResource("5_rj2lu")
+stream = ExtResource("13_k0jlf")
 
 [node name="BackwardTimeEffect" type="AudioStreamPlayer" parent="LevelManager" unique_id=1908149433]
-stream = ExtResource("6_t4b6k")
+stream = ExtResource("14_fdd3p")

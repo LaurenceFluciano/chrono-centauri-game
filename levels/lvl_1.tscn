@@ -13,7 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://deskpjs8oy4o6" path="res://assets/sprites/components/past-lever.png" id="11_7vnlh"]
 [ext_resource type="PackedScene" uid="uid://uiylt76bb4im" path="res://scenes/doors/door.tscn" id="11_gb87b"]
 [ext_resource type="Texture2D" uid="uid://li6w3rbacnaa" path="res://assets/sprites/ladder/past-ladder.png" id="12_7vnlh"]
-[ext_resource type="PackedScene" uid="uid://c0ww872yvgx6p" path="res://levels/test.tscn" id="12_c5143"]
+[ext_resource type="PackedScene" uid="uid://c0ww872yvgx6p" path="res://levels/lvl_3.tscn" id="12_c5143"]
 [ext_resource type="Texture2D" uid="uid://bf6iuy8n1w2i2" path="res://assets/sprites/plataforms/plataform_past.png" id="12_kgooo"]
 [ext_resource type="Texture2D" uid="uid://cewo3ntwqcbxg" path="res://assets/sprites/plataforms/plataform_present.png" id="14_acooe"]
 [ext_resource type="Script" uid="uid://bd0we6cqspj73" path="res://scripts/controllers/LeverController.cs" id="14_gjsv3"]
@@ -1193,9 +1193,8 @@ terrain_set_0/terrain_1/color = Color(0.5, 0.4375, 0.25, 1)
 sources/0 = SubResource("TileSetAtlasSource_2lb68")
 pattern_0 = SubResource("TileMapPattern_nb5cp")
 
-[node name="Lvl1" type="Node" unique_id=1013201348 node_paths=PackedStringArray("_targetTriggers")]
+[node name="Lvl1" type="Node" unique_id=1013201348]
 script = ExtResource("1_gjsv3")
-_targetTriggers = [NodePath("LevelManager/StaticTimeScene/Present/ButtonTime/Present_01"), NodePath("LevelManager/StaticTimeScene/Present/ButtonTime/Present_03"), NodePath("LevelManager/StaticTimeScene/Future/ButtonTime/Future"), NodePath("LevelManager/StaticTimeScene/Past/Lever")]
 
 [node name="Player" parent="." unique_id=499282757 instance=ExtResource("2_n343t")]
 z_index = 1000
