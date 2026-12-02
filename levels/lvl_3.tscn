@@ -284,16 +284,6 @@ pattern_0 = SubResource("TileMapPattern_fivcu")
 script = ExtResource("1_t4b6k")
 _targetTriggers = [NodePath("LevelManager/TimeEntities/placa_pressao2")]
 
-[node name="Player" parent="." unique_id=499282757 node_paths=PackedStringArray("GauntletTime") instance=ExtResource("2_eudka")]
-position = Vector2(25, -33)
-GauntletTime = NodePath("../LevelManager/Manopla")
-
-[node name="Camera2D2" type="Camera2D" parent="Player" unique_id=1712267925]
-zoom = Vector2(4, 4)
-limit_left = 0
-limit_right = 798
-limit_bottom = 0
-
 [node name="ColorRect2" type="ColorRect" parent="." unique_id=965551611]
 top_level = true
 z_index = 998
@@ -301,12 +291,13 @@ material = SubResource("ShaderMaterial_qtvpr")
 anchors_preset = -1
 anchor_left = 0.040000003
 anchor_right = 0.040000003
-offset_left = -21803.08
-offset_top = -55010.0
-offset_right = 179965.92
-offset_bottom = 21265.0
+offset_left = -22217.08
+offset_top = -54825.0
+offset_right = 179551.92
+offset_bottom = 21450.0
 
 [node name="LevelManager" type="Node2D" parent="." unique_id=729071989 node_paths=PackedStringArray("PastScene", "PresentScene", "FutureScene", "_eventAgreggator", "_travelScreen")]
+position = Vector2(55, -85)
 script = ExtResource("1_gsxgk")
 PastScene = NodePath("StaticTimeScene/Past")
 PresentScene = NodePath("StaticTimeScene/Present")
@@ -400,3 +391,14 @@ stream = ExtResource("5_rj2lu")
 
 [node name="BackwardTimeEffect" type="AudioStreamPlayer" parent="LevelManager" unique_id=1908149433]
 stream = ExtResource("6_t4b6k")
+
+[node name="Player" parent="." unique_id=499282757 node_paths=PackedStringArray("GauntletTime") instance=ExtResource("2_eudka")]
+position = Vector2(78, -120)
+GauntletTime = NodePath("../LevelManager/Manopla")
+metadata/_edit_group_ = true
+
+[node name="Camera2D2" type="Camera2D" parent="Player" unique_id=1712267925]
+zoom = Vector2(4, 4)
+limit_left = 0
+limit_right = 798
+limit_bottom = 0
