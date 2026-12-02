@@ -13,7 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://deskpjs8oy4o6" path="res://assets/sprites/components/past-lever.png" id="11_7vnlh"]
 [ext_resource type="PackedScene" uid="uid://uiylt76bb4im" path="res://scenes/doors/door.tscn" id="11_gb87b"]
 [ext_resource type="Texture2D" uid="uid://li6w3rbacnaa" path="res://assets/sprites/ladder/past-ladder.png" id="12_7vnlh"]
-[ext_resource type="PackedScene" uid="uid://c0ww872yvgx6p" path="res://levels/lvl_3.tscn" id="12_c5143"]
+[ext_resource type="PackedScene" uid="uid://b7nl1cc3wfw8m" path="res://levels/lvl_2.tscn" id="12_gb87b"]
 [ext_resource type="Texture2D" uid="uid://bf6iuy8n1w2i2" path="res://assets/sprites/plataforms/plataform_past.png" id="12_kgooo"]
 [ext_resource type="Texture2D" uid="uid://cewo3ntwqcbxg" path="res://assets/sprites/plataforms/plataform_present.png" id="14_acooe"]
 [ext_resource type="Script" uid="uid://bd0we6cqspj73" path="res://scripts/controllers/LeverController.cs" id="14_gjsv3"]
@@ -100,7 +100,7 @@ terrain_set_0/terrain_1/color = Color(0.5, 0.4375, 0.25, 1)
 sources/2 = SubResource("TileSetAtlasSource_gjsv3")
 pattern_0 = SubResource("TileMapPattern_nb5cp")
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fu1y8"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_c5143"]
 texture = ExtResource("10_acooe")
 0:0/0 = 0
 1:0/0 = 0
@@ -136,7 +136,7 @@ texture = ExtResource("10_acooe")
 6:3/0 = 0
 7:3/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gb87b"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jvppm"]
 texture = ExtResource("14_wtuha")
 0:0/0 = 0
 1:0/0 = 0
@@ -175,7 +175,7 @@ texture = ExtResource("14_wtuha")
 6:3/0 = 0
 7:3/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_c5143"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xvf63"]
 texture = ExtResource("15_fu1y8")
 0:0/0 = 0
 1:0/0 = 0
@@ -213,9 +213,9 @@ texture = ExtResource("15_fu1y8")
 7:3/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_cqewt"]
-sources/0 = SubResource("TileSetAtlasSource_fu1y8")
-sources/2 = SubResource("TileSetAtlasSource_gb87b")
-sources/3 = SubResource("TileSetAtlasSource_c5143")
+sources/0 = SubResource("TileSetAtlasSource_c5143")
+sources/2 = SubResource("TileSetAtlasSource_jvppm")
+sources/3 = SubResource("TileSetAtlasSource_xvf63")
 
 [sub_resource type="TileMapPattern" id="TileMapPattern_3478o"]
 tile_data = PackedInt32Array(0, 131072, 5, 65536, 131072, 6)
@@ -1193,8 +1193,9 @@ terrain_set_0/terrain_1/color = Color(0.5, 0.4375, 0.25, 1)
 sources/0 = SubResource("TileSetAtlasSource_2lb68")
 pattern_0 = SubResource("TileMapPattern_nb5cp")
 
-[node name="Lvl1" type="Node" unique_id=1013201348]
+[node name="Lvl1" type="Node" unique_id=1013201348 node_paths=PackedStringArray("_targetTriggers")]
 script = ExtResource("1_gjsv3")
+_targetTriggers = [NodePath("LevelManager/StaticTimeScene/Present/ButtonTime/Present_01"), NodePath("LevelManager/StaticTimeScene/Present/ButtonTime/Present_03"), NodePath("LevelManager/StaticTimeScene/Future/ButtonTime/Future"), NodePath("LevelManager/StaticTimeScene/Past/Lever")]
 
 [node name="Player" parent="." unique_id=499282757 instance=ExtResource("2_n343t")]
 z_index = 1000
@@ -1274,7 +1275,7 @@ tile_set = SubResource("TileSet_x17j2")
 position = Vector2(592, -48)
 InteractId = 99
 _eventAgreggator = NodePath("../../../..")
-LevelScene = ExtResource("12_c5143")
+LevelScene = ExtResource("12_gb87b")
 
 [node name="Lever" type="Area2D" parent="LevelManager/StaticTimeScene/Past" unique_id=2100281733]
 position = Vector2(600, -184)
@@ -1427,4 +1428,5 @@ position = Vector2(32, -210)
 
 [node name="MusicaLevel" type="AudioStreamPlayer" parent="." unique_id=1078494072]
 stream = ExtResource("19_x1cht")
+autoplay = true
 parameters/looping = true

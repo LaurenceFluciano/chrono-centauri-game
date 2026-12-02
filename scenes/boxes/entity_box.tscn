@@ -10,7 +10,7 @@
 size = Vector2(16, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mr1e5"]
-size = Vector2(22, 11)
+size = Vector2(22, 14)
 
 [node name="EntityBox" type="Node2D" unique_id=1934297137 node_paths=PackedStringArray("Sprite")]
 script = ExtResource("1_exwuy")
@@ -33,5 +33,5 @@ script = ExtResource("5_exwuy")
 Body = NodePath("..")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D/Area2D" unique_id=1713132965]
-position = Vector2(0, 0.5)
+position = Vector2(0, 2)
 shape = SubResource("RectangleShape2D_mr1e5")

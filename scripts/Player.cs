@@ -103,6 +103,9 @@ public partial class Player : CharacterBody2D
 
         _animPlayer.Play("idle");
 
+        FloorMaxAngle = Mathf.DegToRad(50f);
+        FloorSnapLength = 4f;
+
         
         ItemEvents.OnGetItem += HandleGetItem;
         _animPlayer.AnimationFinished += OnAnimationFinished;

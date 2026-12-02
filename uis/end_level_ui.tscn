@@ -1,6 +1,14 @@
 [gd_scene format=3 uid="uid://qhvjvbspedrn"]
 
+[ext_resource type="Texture2D" uid="uid://dqe4i6vwe30ha" path="res://assets/menu_fundo_nave_640x360.png" id="1_g5tw5"]
+[ext_resource type="FontFile" uid="uid://bg0500tpeh1vt" path="res://assets/ui/digital_galaxy/DigitalGalaxy-Regular.ttf" id="2_dbjx8"]
+
 [node name="EndLevelUI" type="CanvasLayer" unique_id=49777753]
+
+[node name="MenuFundoNave640x360" type="Sprite2D" parent="." unique_id=1128899758]
+position = Vector2(580.00006, 327)
+scale = Vector2(1.846875, 1.7972223)
+texture = ExtResource("1_g5tw5")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1095428830]
 anchors_preset = 15
@@ -8,7 +16,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.92156863)
+color = Color(0.73, 0.73, 0.73, 0)
 
 [node name="Label" type="Label" parent="ColorRect" unique_id=1140831014]
 layout_mode = 1
@@ -17,11 +25,33 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -135.0
-offset_top = -11.5
-offset_right = 135.0
-offset_bottom = 11.5
+offset_left = 28.5
+offset_top = -234.5
+offset_right = 241.0
+offset_bottom = -178.5
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/font_size = 32
-text = "Fim do Level. Obrigado por jogar! (:"
+theme_override_fonts/font = ExtResource("2_dbjx8")
+theme_override_font_sizes/font_size = 42
+text = "The End"
+
+[node name="Label2" type="Label" parent="ColorRect" unique_id=1682725945]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 36.0
+offset_top = -165.0
+offset_right = 485.0
+offset_bottom = 22.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_dbjx8")
+theme_override_font_sizes/font_size = 24
+text = "Créditos:
+
+Laurence Floriano Luciano
+Antonio Henrique Citadin Benedet
+Arthur Ramos"

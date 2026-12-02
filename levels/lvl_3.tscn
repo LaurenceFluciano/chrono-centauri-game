@@ -1,4 +1,4 @@
-[gd_scene format=4 uid="uid://c0ww872yvgx6p"]
+[gd_scene format=4 uid="uid://ih1kxhnf6jwd"]
 
 [ext_resource type="Script" uid="uid://c6c1ugxdrppe6" path="res://scripts/LevelManager.cs" id="1_gsxgk"]
 [ext_resource type="Script" uid="uid://dsvjeelhcx6q3" path="res://scripts/events/OnOffEventAggregator.cs" id="1_t4b6k"]

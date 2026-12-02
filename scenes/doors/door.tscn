@@ -45,12 +45,13 @@ _data = {
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_syx3q"]
 size = Vector2(32, 32)
 
-[node name="DoorPast" type="Area2D" unique_id=1832704262]
+[node name="DoorPast" type="Area2D" unique_id=1832704262 node_paths=PackedStringArray("Sprite")]
 script = ExtResource("1_3o04y")
 AllowedEras = 1
 TexturePast = ExtResource("2_18vnm")
 TexturePresent = ExtResource("3_fib7j")
 TextureFuture = ExtResource("4_57rfe")
+Sprite = NodePath("DoorPast")
 
 [node name="DoorPast" type="Sprite2D" parent="." unique_id=526604087]
 texture = ExtResource("2_18vnm")

@@ -71,7 +71,10 @@ public partial class LevelManager : Node2D
         GauntletTime.Instance.EraChangeRequested += RequestEraChange;
 
         CurrentEra = InitialEra;
+
         SwitchScene(CurrentEra);
+
+        OnEraChanged?.Invoke(CurrentEra);
     }
 
     public void HandleInteract(object sender, OnOffEventArgs eventArgs)

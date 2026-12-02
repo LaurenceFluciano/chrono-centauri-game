@@ -17,12 +17,21 @@ public partial class Box : TimeArea
 
         Body.LockRotation = true;
 
+        // DEBUG
+        Body.Freeze = false;
+        Body.Sleeping = false;
+        Body.CanSleep = false;
+        Body.GravityScale = 1f;
+        Body.ProcessMode = ProcessModeEnum.Always;
+
         BodyEntered += OnBodyEntered;
         BodyExited += OnBodyExited;
     }
 
     public void Respawn()
     {
+        GD.Print($"RESPAWN DA CAIXA: {Body.GlobalPosition}");
+
         Body.SetDeferred(
             Node2D.PropertyName.GlobalPosition,
             _spawnPosition
